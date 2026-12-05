@@ -49,16 +49,6 @@ impl Debug for StackItem {
     }
 }
 
-impl StackItem {
-    pub fn from_operator(op: Operator) -> StackItem {
-        StackItem::Operator(op)
-    }
-
-    pub fn from_number(n: i32) -> StackItem {
-        StackItem::Number(n)
-    }
-}
-
 #[derive(Debug, Clone)]
 pub struct SolverState {
     pub stack: Vec<StackItem>,
@@ -83,7 +73,7 @@ impl SolverState {
 
     fn push_op(&self, op: Operator, value: i32) -> SolverState {
         let mut stack = self.stack.clone();
-        stack.push(StackItem::from_operator(op));
+        stack.push(StackItem::Operator(op));
 
         let mut stack_values = self.stack_values.clone();
         stack_values.pop();
@@ -99,7 +89,7 @@ impl SolverState {
 
     fn push_num(&self, num: i32) -> SolverState {
         let mut stack: Vec<StackItem> = self.stack.clone();
-        stack.push(StackItem::from_number(num));
+        stack.push(StackItem::Number(num));
 
         let mut stack_values = self.stack_values.clone();
         stack_values.push(num);
@@ -221,8 +211,6 @@ fn solve(numbers: Vec<i32>, rules: &SolverRules) {
 }
 
 fn main() {
-    println!("Hello, world!");
-
     solve(
         Vec::from([7, 8, 5, 1, 1]),
         &SolverRules {
